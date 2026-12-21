@@ -13,19 +13,19 @@ We changed the project structure. In previous editions, there was a "test" proje
 ### How many branches should I create? How many PRs? When?
 
 For this lab, we will try the following workflow:
-* create a branch for the entire lab (you call it "dev", "lab" or whatever you want)
-* commit code as soon as possible and push the branch to your fork
-* open a PR. In the name of the PR, start with `[WIP] `. This makes it easy for us to see that you are still working on the lab (Work In Progress) 
-* even if tests are still red, we have a communication space while you work on the lab
-* whenever you push a new commit, we will be able to see it (and possibly to comment it)
-* at some point, all your tests will be green: you can then signal that you are done; for that, change the name of your PR. Replace `[WIP] ` with `[TOREVIEW] `.
+
+- create a branch for the entire lab (you call it "dev", "lab" or whatever you want)
+- commit code as soon as possible and push the branch to your fork
+- open a PR. In the name of the PR, start with `[WIP] `. This makes it easy for us to see that you are still working on the lab (Work In Progress)
+- even if tests are still red, we have a communication space while you work on the lab
+- whenever you push a new commit, we will be able to see it (and possibly to comment it)
+- at some point, all your tests will be green: you can then signal that you are done; for that, change the name of your PR. Replace `[WIP] ` with `[TOREVIEW] `.
 
 Push commits as often as possible (whenever you make progress, turn a test green, etc.).
 
 If you want to use private branches, you can do so. But then, don't create individual PRs.
 
 Final note: because you all work in the same packages, we will not merge (more than one) PR at the end of the lab. But we will be able to get your branches and evaluate them.
-
 
 ### About previous versions of this lab
 
@@ -35,18 +35,15 @@ If you watch carefully, you will see that in 2015, we were using a web service c
 
 We also fixed an issue with previous versions of the lab. In the past, our specification was not correct when talking about **depth-first traversal**. Our unit tests specified a wrong behaviour. We have fixed them. For these reasons, there will be some differences in the console output, but nothing extraordinary.
 
-
-
 ![image](./diagrams/chuck.png)
-
 
 ### Introduction
 
 The objective of this lab is to get familiar with the Java IO APIs and to interact with the file system. You will implement an application that performs the following tasks:
 
-1. The user invokes the application on the **command line** and provides a numeric argument (*n*).
-2. The application **uses a Web Service client** (which is provided to you) to fetch *n* **quotes** from the [Internet Chuck Norris Database](http://www.icndb.com/api/) online service.
-3. The application stores the content of each quote in a **text file** (utf-8), on the local filesystem. It uses the *tags* associated to each quote to create a hierarchical structure of directories.
+1. The user invokes the application on the **command line** and provides a numeric argument (_n_).
+2. The application **uses a Web Service client** (which is provided to you) to fetch _n_ **quotes** from the [Internet Chuck Norris Database](http://www.icndb.com/api/) online service.
+3. The application stores the content of each quote in a **text file** (utf-8), on the local filesystem. It uses the _tags_ associated to each quote to create a hierarchical structure of directories.
 4. The application then **traverses the local file system** (depth-first) and applies a processing to each visited quote file.
 5. The processing consists of 1) converting all characters to their **uppercase** value and 2) adding a **line number** (followed by a tab character) at the beginning of each line. This is achieved by combining sub-classes of the `FilterWriter` class.
 
@@ -54,10 +51,9 @@ If your application is fully implemented you should have the following result on
 
 #### A. When building the application
 
-
 ```
 [INFO] Scanning for projects...
-[INFO] 
+[INFO]
 [INFO] --------------------< ch.heigvd.res.io:lab-java-io >--------------------
 [INFO] Building RES Lab Java IO 1.0-SNAPSHOT
 [INFO] --------------------------------[ jar ]---------------------------------
@@ -66,9 +62,9 @@ If your application is fully implemented you should have the following result on
 
 [INFO] Running ch.heigvd.res.labio.impl.explorers.DFSFileExplorerTest
 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.15 s - in ch.heigvd.res.labio.impl.explorers.DFSFileExplorerTest
-[INFO] 
+[INFO]
 [INFO] Results:
-[INFO] 
+[INFO]
 [INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
 
 ... (skipping some of the log output)
@@ -197,7 +193,6 @@ $ find ./workspace
 ```
 
 You can then compare `quote-8.utf8.out` with `quote-8.utf8` to see the text received as input (from the web service) and the text produced as output (by your program).
-
 
 ### Tasks
 
